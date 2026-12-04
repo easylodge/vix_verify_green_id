@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+  <env:Header/>
+  <env:Body>
+    <ns2:registerVerificationResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+      <return>
+        <verificationResult>
+          <overallVerificationStatus>IN_PROGRESS</overallVerificationStatus>
+          <ruleId>default</ruleId>
+          <verificationId>TestId01</verificationId>
+        </verificationResult>
+        <verificationToken>test-verification-token-0000000000000000</verificationToken>
+      </return>
+    </ns2:registerVerificationResponse>
+  </env:Body>
+</env:Envelope>

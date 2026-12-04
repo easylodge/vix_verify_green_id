@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+  <env:Header/>
+  <env:Body>
+    <env:Fault>
+      <faultcode>env:Server</faultcode>
+      <faultstring>Invalid fields</faultstring>
+      <detail>
+        <faultDetails>
+          <code>InvalidFields</code>
+          <details>The given name is required</details>
+        </faultDetails>
+      </detail>
+    </env:Fault>
+  </env:Body>
+</env:Envelope>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+  <env:Header/>
+  <env:Body>
+    <ns2:setFieldsResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+      <return>
+        <checkResult>
+          <state>VERIFIED_WITH_CHANGES</state>
+          <stillWorking>false</stillWorking>
+        </checkResult>
+        <verificationResult>
+          <overallVerificationStatus>VERIFIED_WITH_CHANGES</overallVerificationStatus>
+          <ruleId>default</ruleId>
+          <verificationId>TestId01</verificationId>
+        </verificationResult>
+      </return>
+    </ns2:setFieldsResponse>
+  </env:Body>
+</env:Envelope>
