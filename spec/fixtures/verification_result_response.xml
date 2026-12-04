@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+  <env:Header/>
+  <env:Body>
+    <ns2:getVerificationResultResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+      <return>
+        <sourceList>
+          <source>
+            <available>true</available>
+            <name>nswregodvs</name>
+            <notRequired>false</notRequired>
+            <oneSourceLeft>false</oneSourceLeft>
+            <order>1</order>
+            <passed>true</passed>
+            <state>VERIFIED</state>
+            <version>1</version>
+          </source>
+          <source>
+            <available>true</available>
+            <name>medicaredvs</name>
+            <notRequired>true</notRequired>
+            <oneSourceLeft>false</oneSourceLeft>
+            <order>2</order>
+            <passed>false</passed>
+            <state>EMPTY</state>
+            <version>1</version>
+          </source>
+          <source>
+            <available>true</available>
+            <name>passportdvs</name>
+            <notRequired>false</notRequired>
+            <oneSourceLeft>false</oneSourceLeft>
+            <order>3</order>
+            <passed>false</passed>
+            <state>FAILED</state>
+            <version>1</version>
+          </source>
+        </sourceList>
+        <verificationResult>
+          <overallVerificationStatus>VERIFIED_WITH_CHANGES</overallVerificationStatus>
+          <ruleId>default</ruleId>
+          <verificationId>TestId01</verificationId>
+        </verificationResult>
+      </return>
+    </ns2:getVerificationResultResponse>
+  </env:Body>
+</env:Envelope>
