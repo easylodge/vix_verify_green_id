@@ -1,0 +1,188 @@
+# Hand-written, never recorded. Shapes from the GreenID Dynamic Forms V2 SOAP API
+# (lib/assets/GreenID-Dynamic-Forms-V2-API-soapui-project.xml). All values are synthetic.
+# Each request body holds only what the :greenid_call matcher reads (spec/support/vcr.rb).
+# Registers a person, sends their licence and passport, then asks for the result.
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://greenid.test/DynamicFormsService
+    body:
+      encoding: UTF-8
+      string: '<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:dyn="http://dynamicform.services.registrations.edentiti.com/"><soapenv:Body><dyn:registerVerification><accountId>test-account</accountId></dyn:registerVerification></soapenv:Body></soapenv:Envelope>'
+    headers:
+      Content-Type:
+      - text/xml
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/xml;charset=UTF-8
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+          <env:Header/>
+          <env:Body>
+            <ns2:registerVerificationResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+              <return>
+                <verificationResult>
+                  <overallVerificationStatus>IN_PROGRESS</overallVerificationStatus>
+                  <ruleId>default</ruleId>
+                  <verificationId>TestId01</verificationId>
+                </verificationResult>
+                <verificationToken>test-verification-token-0000000000000000</verificationToken>
+              </return>
+            </ns2:registerVerificationResponse>
+          </env:Body>
+        </env:Envelope>
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+- request:
+    method: post
+    uri: https://greenid.test/DynamicFormsService
+    body:
+      encoding: UTF-8
+      string: '<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:dyn="http://dynamicform.services.registrations.edentiti.com/"><soapenv:Body><dyn:setFields><verificationId>TestId01</verificationId><sourceId>nswregodvs</sourceId></dyn:setFields></soapenv:Body></soapenv:Envelope>'
+    headers:
+      Content-Type:
+      - text/xml
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/xml;charset=UTF-8
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+          <env:Header/>
+          <env:Body>
+            <ns2:setFieldsResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+              <return>
+                <checkResult>
+                  <state>VERIFIED_WITH_CHANGES</state>
+                  <stillWorking>false</stillWorking>
+                </checkResult>
+                <verificationResult>
+                  <overallVerificationStatus>VERIFIED_WITH_CHANGES</overallVerificationStatus>
+                  <ruleId>default</ruleId>
+                  <verificationId>TestId01</verificationId>
+                </verificationResult>
+              </return>
+            </ns2:setFieldsResponse>
+          </env:Body>
+        </env:Envelope>
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+- request:
+    method: post
+    uri: https://greenid.test/DynamicFormsService
+    body:
+      encoding: UTF-8
+      string: '<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:dyn="http://dynamicform.services.registrations.edentiti.com/"><soapenv:Body><dyn:setFields><verificationId>TestId01</verificationId><sourceId>passportdvs</sourceId></dyn:setFields></soapenv:Body></soapenv:Envelope>'
+    headers:
+      Content-Type:
+      - text/xml
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/xml;charset=UTF-8
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+          <env:Header/>
+          <env:Body>
+            <ns2:setFieldsResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+              <return>
+                <checkResult>
+                  <state>VERIFIED_WITH_CHANGES</state>
+                  <stillWorking>false</stillWorking>
+                </checkResult>
+                <verificationResult>
+                  <overallVerificationStatus>VERIFIED_WITH_CHANGES</overallVerificationStatus>
+                  <ruleId>default</ruleId>
+                  <verificationId>TestId01</verificationId>
+                </verificationResult>
+              </return>
+            </ns2:setFieldsResponse>
+          </env:Body>
+        </env:Envelope>
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+- request:
+    method: post
+    uri: https://greenid.test/DynamicFormsService
+    body:
+      encoding: UTF-8
+      string: '<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:dyn="http://dynamicform.services.registrations.edentiti.com/"><soapenv:Body><dyn:getVerificationResult><verificationId>TestId01</verificationId></dyn:getVerificationResult></soapenv:Body></soapenv:Envelope>'
+    headers:
+      Content-Type:
+      - text/xml
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/xml;charset=UTF-8
+    body:
+      encoding: UTF-8
+      string: |
+        <?xml version="1.0" encoding="UTF-8"?>
+        <env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+          <env:Header/>
+          <env:Body>
+            <ns2:getVerificationResultResponse xmlns:ns2="http://dynamicform.services.registrations.edentiti.com/">
+              <return>
+                <sourceList>
+                  <source>
+                    <available>true</available>
+                    <name>nswregodvs</name>
+                    <notRequired>false</notRequired>
+                    <oneSourceLeft>false</oneSourceLeft>
+                    <order>1</order>
+                    <passed>true</passed>
+                    <state>VERIFIED</state>
+                    <version>1</version>
+                  </source>
+                  <source>
+                    <available>true</available>
+                    <name>medicaredvs</name>
+                    <notRequired>true</notRequired>
+                    <oneSourceLeft>false</oneSourceLeft>
+                    <order>2</order>
+                    <passed>false</passed>
+                    <state>EMPTY</state>
+                    <version>1</version>
+                  </source>
+                  <source>
+                    <available>true</available>
+                    <name>passportdvs</name>
+                    <notRequired>false</notRequired>
+                    <oneSourceLeft>false</oneSourceLeft>
+                    <order>3</order>
+                    <passed>false</passed>
+                    <state>FAILED</state>
+                    <version>1</version>
+                  </source>
+                </sourceList>
+                <verificationResult>
+                  <overallVerificationStatus>VERIFIED_WITH_CHANGES</overallVerificationStatus>
+                  <ruleId>default</ruleId>
+                  <verificationId>TestId01</verificationId>
+                </verificationResult>
+              </return>
+            </ns2:getVerificationResultResponse>
+          </env:Body>
+        </env:Envelope>
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+recorded_with: VCR 6.4.1

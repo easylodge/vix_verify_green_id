@@ -26,13 +26,17 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_development_dependency "bundler", "~> 2.0"
-  spec.add_development_dependency "rake", "~> 10.0"
+  spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "rspec", "~> 3.0"
   spec.add_development_dependency "rspec-rails"
   spec.add_development_dependency 'rails', '~> 7.0.0'
-  spec.add_development_dependency 'sqlite3'
-  spec.add_development_dependency 'shoulda-matchers', '~>2.8'
+  spec.add_development_dependency 'sqlite3', '~> 1.4'
+  spec.add_development_dependency 'shoulda-matchers', '~> 6.0'
   spec.add_development_dependency 'pry'
+  # Block real HTTP in the specs and serve GreenID's answers from cassettes, see
+  # spec/support/vcr.rb.
+  spec.add_development_dependency "webmock", "~> 3.0"
+  spec.add_development_dependency "vcr", "~> 6.2"
 
   spec.add_dependency "nokogiri"
   spec.add_dependency "httparty"
