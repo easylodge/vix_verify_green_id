@@ -193,6 +193,7 @@ GEM
     timeout (0.4.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
+    vcr (6.4.1)
     webmock (3.19.1)
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
@@ -220,6 +221,7 @@ DEPENDENCIES
   rspec-rails
   shoulda-matchers (~> 6.0)
   sqlite3 (~> 1.4)
+  vcr (~> 6.2)
   vix_verify_green_id!
   webmock (~> 3.0)
 

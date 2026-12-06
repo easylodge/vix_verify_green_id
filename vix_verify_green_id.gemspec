@@ -33,8 +33,10 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'sqlite3', '~> 1.4'
   spec.add_development_dependency 'shoulda-matchers', '~> 6.0'
   spec.add_development_dependency 'pry'
-  # Blocks real HTTP in the specs, see spec/spec_helper.rb.
+  # Block real HTTP in the specs and serve GreenID's answers from cassettes, see
+  # spec/support/vcr.rb.
   spec.add_development_dependency "webmock", "~> 3.0"
+  spec.add_development_dependency "vcr", "~> 6.2"
 
   spec.add_dependency "nokogiri"
   spec.add_dependency "httparty"

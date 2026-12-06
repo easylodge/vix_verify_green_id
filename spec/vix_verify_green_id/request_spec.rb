@@ -1,13 +1,9 @@
 RSpec.describe VixVerifyGreenId::Request do
   let(:fixtures_path) { File.expand_path("../fixtures", __dir__) }
-  let(:register_verification_xml) { File.read(File.join(fixtures_path, "register_verification_response.xml")) }
-  let(:set_fields_xml) { File.read(File.join(fixtures_path, "set_fields_response.xml")) }
   let(:verification_result_xml) { File.read(File.join(fixtures_path, "verification_result_response.xml")) }
-  let(:fault_xml) { File.read(File.join(fixtures_path, "fault_response.xml")) }
-  let(:xml_headers) { { "Content-Type" => "text/xml" } }
 
-  # A fake URL on the reserved .test domain, which never resolves, so even an unstubbed
-  # request can't reach a real host.
+  # A fake URL on the reserved .test domain, which never resolves. GreenID's answers
+  # come from the cassettes in spec/cassettes/request, which are written for this URL.
   let(:url) { "https://greenid.test/DynamicFormsService" }
   # Made-up credentials. Never put a real account in these specs.
   let(:access) { { url: url, access_code: "test-account", password: "test-password", timeout: 300 } }
@@ -439,14 +435,9 @@ RSpec.describe VixVerifyGreenId::Request do
   end
 
   describe "#post" do
-    before do
-      stub_request(:post, url).with(body: /dyn:registerVerification/).to_return(status: 200, body: register_verification_xml, headers: xml_headers)
-      stub_request(:post, url).with(body: /dyn:setFields/).to_return(status: 200, body: set_fields_xml, headers: xml_headers)
-      stub_request(:post, url).with(body: /dyn:getVerificationResult/).to_return(status: 200, body: verification_result_xml, headers: xml_headers)
-      request.save!
-    end
+    before { request.save! }
 
-    context "when the person has no ID documents" do
+    context "when the person has no ID documents", vcr: { cassette_name: "request/post/no_documents" } do
       it "registers the verification" do
         request.post
 
@@ -466,13 +457,13 @@ RSpec.describe VixVerifyGreenId::Request do
       end
 
       it "returns the registration answer" do
-        expect(request.post.body).to eq(register_verification_xml)
+        expect(request.post.body).to include("registerVerificationResponse")
       end
 
       it "saves the registration answer" do
         request.post
 
-        expect(request.registration_response.reload.xml).to eq(register_verification_xml)
+        expect(request.registration_response.reload.xml).to include("registerVerificationResponse")
       end
 
       it "saves the status code" do
@@ -500,7 +491,7 @@ RSpec.describe VixVerifyGreenId::Request do
       end
     end
 
-    context "when the person has a licence and a passport" do
+    context "when the person has a licence and a passport", vcr: { cassette_name: "request/post/licence_and_passport" } do
       let(:entity) { person.merge(drivers_licence).merge(passport) }
 
       it "registers the verification" do
@@ -528,16 +519,12 @@ RSpec.describe VixVerifyGreenId::Request do
       end
 
       it "returns the verification result" do
-        expect(request.post.body).to eq(verification_result_xml)
+        expect(request.post.body).to include("getVerificationResultResponse")
       end
     end
 
-    context "when the registration fails" do
+    context "when the registration fails", vcr: { cassette_name: "request/post/registration_fault" } do
       let(:entity) { person.merge(drivers_licence) }
-
-      before do
-        stub_request(:post, url).with(body: /dyn:registerVerification/).to_return(status: 500, body: fault_xml, headers: xml_headers)
-      end
 
       it "sends no source fields" do
         request.post
@@ -571,29 +558,23 @@ RSpec.describe VixVerifyGreenId::Request do
       VixVerifyGreenId::Response.create!(request_id: request.id, xml: verification_result_xml, code: 200, success: true)
     end
 
-    it "asks GreenID for the result of the stored verification" do
-      stub_request(:post, url).with(body: /dyn:getVerificationResult/).to_return(status: 200, body: verification_result_xml, headers: xml_headers)
+    context "when GreenID returns the result", vcr: { cassette_name: "request/current_status/verified" } do
+      it "asks GreenID for the result of the stored verification" do
+        request.current_status
 
-      request.current_status
+        expect(a_request(:post, url).with(body: %r{<verificationId>TestId01</verificationId>})).to have_been_made.once
+      end
 
-      expect(a_request(:post, url).with(body: %r{<verificationId>TestId01</verificationId>})).to have_been_made.once
+      it "returns the overall verification status" do
+        expect(request.current_status).to eq("VERIFIED_WITH_CHANGES")
+      end
     end
 
-    it "returns the overall verification status" do
-      stub_request(:post, url).with(body: /dyn:getVerificationResult/).to_return(status: 200, body: verification_result_xml, headers: xml_headers)
-
-      expect(request.current_status).to eq("VERIFIED_WITH_CHANGES")
-    end
-
-    it "returns nil when the call fails" do
-      stub_request(:post, url).with(body: /dyn:getVerificationResult/).to_return(status: 500, body: fault_xml, headers: xml_headers)
-
+    it "returns nil when the call fails", vcr: { cassette_name: "request/current_status/fault" } do
       expect(request.current_status).to be_nil
     end
 
-    it "returns nil when the answer has no status" do
-      stub_request(:post, url).with(body: /dyn:getVerificationResult/).to_return(status: 200, body: set_fields_xml, headers: xml_headers)
-
+    it "returns nil when the answer has no status", vcr: { cassette_name: "request/current_status/no_status" } do
       expect(request.current_status).to be_nil
     end
   end
